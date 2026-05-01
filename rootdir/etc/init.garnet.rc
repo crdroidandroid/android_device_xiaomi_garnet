@@ -67,6 +67,12 @@ service qti_esepowermanager_service_1_1 /vendor/bin/hw/vendor.qti.esepowermanage
     override
     disabled
 
+service vendor.charging /vendor/bin/charging
+    class main
+    user system
+    group system
+    capabilities DAC_OVERRIDE    
+
 on property:ro.boot.product.hardware.sku=CN
     enable vendor.nfc_hal_service
     enable secureelement-hal_1_2
@@ -83,7 +89,7 @@ on property:ro.boot.product.hardware.sku=JP
     enable qti_esepowermanager_service_1_1
 
 on property:sys.boot_completed=1
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 20
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
