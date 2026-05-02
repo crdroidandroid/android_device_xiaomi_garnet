@@ -31,6 +31,12 @@ on boot
     chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/screen
     chmod 0666 /dev/input/event2
 
+    # Add permission to write charging
+    chown system system /sys/class/power_supply/battery/charge_control_limit
+    chmod 0664 /sys/class/power_supply/battery/charge_control_limit
+    chown system system /sys/class/power_supply/battery/constant_charge_current
+    chmod 0664 /sys/class/power_supply/battery/constant_charge_current
+
 on post-fs-data
     # Local HBM
     chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/local_hbm
@@ -66,16 +72,6 @@ service qti_esepowermanager_service_1_1 /vendor/bin/hw/vendor.qti.esepowermanage
     group nfc system
     override
     disabled
-
-service vendor.charging /vendor/bin/charging
-    class main
-    user system
-    group system
-    capabilities DAC_OVERRIDE
-    seclabel u:r:charging:s0
-
-on property:sys.boot_completed=1
-        restart vendor.charging    
 
 on property:ro.boot.product.hardware.sku=CN
     enable vendor.nfc_hal_service
