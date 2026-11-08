@@ -12,3 +12,5 @@ allow system_app vendor_sysfs_kgsl_gpuclk:file open;
 allow system_app proc_stat:file { getattr open read };
 allow system_app vendor_sysfs_kgsl:file { getattr open read };
 allow system_app vendor_sysfs_kgsl_gpuclk:file { getattr open read };
+allow system_app vendor_sysfs_battery_supply:dir { search open read getattr };
+allow system_app vendor_sysfs_battery_supply:file { getattr open read };
