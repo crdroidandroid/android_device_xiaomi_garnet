@@ -117,7 +117,9 @@ BOARD_KERNEL_CMDLINE := \
     disable_dma32=on \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1 \
     bootinfo.fingerprint=$(LINEAGE_VERSION) \
-    swinfo.fingerprint=$(LINEAGE_VERSION)
+    swinfo.fingerprint=$(LINEAGE_VERSION) \
+    rcu_nocbs=0-7 \
+    rcutree.enable_rcu_lazy=1
 
 # DEBUG ONLY (bring-up): keep the clocks and power domains that no driver
 # claimed yet. Not on the 5.10 cmdline; remove once 6.6 is known to work
