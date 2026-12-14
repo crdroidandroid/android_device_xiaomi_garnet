@@ -6,9 +6,15 @@ service vendor.charging /vendor/bin/charging
     seclabel u:r:charging:s0
 
 on property:sys.boot_completed=1
+    chown system system /sys/class/power_supply/battery/charge_control_limit
+    chmod 0664 /sys/class/power_supply/battery/charge_control_limit
+    chown system system /sys/class/power_supply/battery/constant_charge_current
+    chmod 0664 /sys/class/power_supply/battery/constant_charge_current
     restart vendor.charging
 
 on charger
     chown system system /sys/class/power_supply/battery/charge_control_limit
     chmod 0664 /sys/class/power_supply/battery/charge_control_limit
+    chown system system /sys/class/power_supply/battery/constant_charge_current
+    chmod 0664 /sys/class/power_supply/battery/constant_charge_current
     start vendor.charging
