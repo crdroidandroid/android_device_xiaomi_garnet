@@ -95,9 +95,6 @@ on property:vendor.post_boot.parsed=1
     # Set background cpuset
     write /dev/cpuset/background/cpus 0-1
 
-    # Setup foreground cpuset for display composer.
-    write /dev/cpuset/foreground/cpus 0-6
-
 service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
     override
     class hal
